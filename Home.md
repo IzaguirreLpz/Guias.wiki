@@ -25,6 +25,38 @@ Para que nuestro desarrollo personalizado no afecte el codigo principal de Akaun
 
 3. Una vez tenemos creado nuestro entorno de trabajo seguro en nuestra aplicacion el siguiente paso seria crear nuestro controlador para nuestra api, para ello ejecutamos el siguiente comando:
 
-`php artisan module:make-controller Api\Factura my-blog` 
+`php artisan module:make-controller Api\Factura my-blog` luego de colocar la ruta junto con el nombre del archivo a generar en este caso el controlador se llamara Factura dentro de la carpeta Api, debemos indicarle el nombre del modulo para este caso el modulo se llama my-blog.
+
+![Imagen del nuevo archivo creado](https://raw.githubusercontent.com/IzaguirreLpz/Guias/main/Capturas/Akaunting%20Factura%20Api.PNG)
 
 [Ver mas informacion sobre creacion de modulos.](https://developer.akaunting.com/documentation/beyond-crud/)
+
+### Ahora si es hora de Programar nuestra Api.
+
+4. Buscamos nuestro archivo de rutas incluida en nuestra aplicacion el nombre del archivo es `\Routes\admin.php` 
+
+5. Agregamos nuestra nueva ruta apuntando a nuestro controlador, sin embargo esta ruta debe pasar por el proceso de auth incluido dentro de Akaunting, para ello hacemos lo siguiente:
+
+ 
+***
+> `<?php
+
+>  use Illuminate\Support\Facades\Route;
+
+>  /**
+>   * 'admin' middleware and 'my-blog' prefix applied to all routes (including names)
+>   *
+>   * @see \App\Providers\Route::register
+>   */
+
+>  Route::admin('my-blog', function () {
+>     Route::get('/', 'Main@index');
+>  });
+
+>  Route::api('my-blog', function ($api) {
+>      $api->resource('crearFactura', 'Factura');
+>  }); // el Route::api nos ayudara a que nuestra solicitud pase por todos los estandares de seguridad y procesos establecidos por Akaunting para poder usar nuestra aplicacion`
+***
+
+_Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/api/my-blog/crearFactura"_
+
