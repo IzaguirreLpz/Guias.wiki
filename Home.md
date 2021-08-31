@@ -60,3 +60,8 @@ Para que nuestro desarrollo personalizado no afecte el codigo principal de Akaun
 
 _Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/api/my-blog/crearFactura"_
 
+6. Configuramos nuestro controlador para poder ser usado como Api para ello debemos importar algunas librerias:
+`use App\Abstracts\Http\ApiController;`
+
+7. Los detalles de este archivo lo podemos encontrar en el archivo de Factura ejemplo. 
+
