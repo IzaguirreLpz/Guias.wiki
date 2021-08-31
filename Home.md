@@ -64,4 +64,4 @@ _Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/a
 `use App\Abstracts\Http\ApiController;`
 
 7. Los detalles de este archivo lo podemos encontrar en el archivo de Factura ejemplo. 
-
+[Archivo Completo Para Crear Factura](https://github.com/IzaguirreLpz/Guias/blob/main/Controller/Api/Factura.php)
