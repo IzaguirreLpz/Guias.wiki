@@ -75,9 +75,10 @@ al quererlo utilizar este nos muestra un error 403
 para solucionar este problemo lo unico que debemos hacer es agregar el constructor al inicio de nuestro controlador
 
 > /**
-     * Instantiate a new controller instance.
-     */
-    public function __construct()
-    {
-        // do nothing but override permissions
-    }
+>     * Instantiate a new controller instance.
+>     */
+>    public function __construct()
+>    {
+>        // do nothing but override permissions
+>    }
+>
