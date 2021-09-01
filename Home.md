@@ -65,3 +65,19 @@ _Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/a
 
 7. Los detalles de este archivo lo podemos encontrar en el archivo de Factura ejemplo. 
 [Archivo Completo Para Crear Factura](https://github.com/IzaguirreLpz/Guias/blob/main/Controller/Api/Factura.php)
+
+### Error 403 al crear un nuevo controlador
+Cuando generamos un controlador utilizando el comando
+`artisan module:make-controller nombre-controlador my-blog`
+al quererlo utilizar este nos muestra un error 403
+![Captura de pantalla error 403](https://raw.githubusercontent.com/IzaguirreLpz/Guias/main/Capturas/Web%20capture_1-9-2021_84954_localhost.jpeg)
+
+para solucionar este problemo lo unico que debemos hacer es agregar el constructor al inicio de nuestro controlador
+
+> /**
+     * Instantiate a new controller instance.
+     */
+    public function __construct()
+    {
+        // do nothing but override permissions
+    }
