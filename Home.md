@@ -21,11 +21,15 @@ Para que nuestro desarrollo personalizado no afecte el codigo principal de Akaun
 
 2. Una vez que creamos nuestro modulo dentro de nuestra aplicacion tendremos nuevos archivos generado en la carpeta de modulos, sin embargo estos no estaran disponibles primero debemos instalarlo, para ello ejecutamos el siguiente comando:
 
-`php artisan module:install my-blog 1` el uno hace referencia al id de la compañia en la que queremis instalar nuestra nuevo modulo (aplicacion).
+`php artisan module:install my-blog 1` 
+
+el uno hace referencia al id de la compañia en la que queremis instalar nuestra nuevo modulo (aplicacion).
 
 3. Una vez tenemos creado nuestro entorno de trabajo seguro en nuestra aplicacion el siguiente paso seria crear nuestro controlador para nuestra api, para ello ejecutamos el siguiente comando:
 
-`php artisan module:make-controller Api\Factura my-blog` luego de colocar la ruta junto con el nombre del archivo a generar en este caso el controlador se llamara Factura dentro de la carpeta Api, debemos indicarle el nombre del modulo para este caso el modulo se llama my-blog.
+`php artisan module:make-controller Api\Factura my-blog` 
+
+luego de colocar la ruta junto con el nombre del archivo a generar en este caso el controlador se llamara Factura dentro de la carpeta Api, debemos indicarle el nombre del modulo para este caso el modulo se llama my-blog.
 
 ![Imagen del nuevo archivo creado](https://raw.githubusercontent.com/IzaguirreLpz/Guias/main/Capturas/Akaunting%20Factura%20Api.PNG)
 
@@ -38,25 +42,25 @@ Para que nuestro desarrollo personalizado no afecte el codigo principal de Akaun
 5. Agregamos nuestra nueva ruta apuntando a nuestro controlador, sin embargo esta ruta debe pasar por el proceso de auth incluido dentro de Akaunting, para ello hacemos lo siguiente:
 
  
-***
-> `<?php
+~~~
+ <?php
 
->  use Illuminate\Support\Facades\Route;
+  use Illuminate\Support\Facades\Route;
 
->  /**
->   * 'admin' middleware and 'my-blog' prefix applied to all routes (including names)
->   *
->   * @see \App\Providers\Route::register
->   */
+  /**
+   * 'admin' middleware and 'my-blog' prefix applied to all routes (including names)
+   *
+   * @see \App\Providers\Route::register
+   */
 
->  Route::admin('my-blog', function () {
->     Route::get('/', 'Main@index');
->  });
+  Route::admin('my-blog', function () {
+     Route::get('/', 'Main@index');
+  });
 
->  Route::api('my-blog', function ($api) {
->      $api->resource('crearFactura', 'Factura');
->  }); // el Route::api nos ayudara a que nuestra solicitud pase por todos los estandares de seguridad y procesos establecidos por Akaunting para poder usar nuestra aplicacion`
-***
+  Route::api('my-blog', function ($api) {
+      $api->resource('crearFactura', 'Factura');
+  }); // el Route::api nos ayudara a que nuestra solicitud pase por todos los estandares de seguridad y procesos establecidos por Akaunting para poder usar nuestra aplicacion
+~~~
 
 _Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/api/my-blog/crearFactura"_
 
@@ -68,17 +72,21 @@ _Nuestra ruta para acceder a nuestro api sera: "https://www.nuestrowebsite.com/a
 
 ### Error 403 al crear un nuevo controlador
 Cuando generamos un controlador utilizando el comando
-`artisan module:make-controller nombre-controlador my-blog`
+~~~
+php artisan module:make-controller nombre-controlador my-blog
+~~~
+
 al quererlo utilizar este nos muestra un error 403
 ![Captura de pantalla error 403](https://raw.githubusercontent.com/IzaguirreLpz/Guias/main/Capturas/Web%20capture_1-9-2021_84954_localhost.jpeg)
 
 para solucionar este problemo lo unico que debemos hacer es agregar el constructor al inicio de nuestro controlador
 
-> /**
->     * Instantiate a new controller instance.
->     */
->    public function __construct()
->    {
->        // do nothing but override permissions
->    }
->
+~~~
+ /**
+     * Instantiate a new controller instance.
+     */
+    public function __construct()
+    {
+        // do nothing but override permissions
+    }
+~~~
